@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+
+/*
+ * Dense, technical, dark. The visual target is a monitoring console (Datadog,
+ * Grafana), not a marketing page: tight leading, monospace numerals, hairline
+ * borders, and colour reserved for severity so it actually carries meaning.
+ */
+@theme {
+  --color-ink-950: #07090d;
+  --color-ink-900: #0b0e14;
+  --color-ink-850: #10141c;
+  --color-ink-800: #161b25;
+  --color-ink-700: #1f2634;
+  --color-ink-600: #2c3444;
+  --color-ink-400: #6b7688;
+  --color-ink-300: #97a1b3;
+  --color-ink-100: #dfe5ee;
+
+  --color-sev-critical: #ff4d6a;
+  --color-sev-error: #ff9b3d;
+  --color-sev-warn: #ffd23f;
+  --color-sev-info: #4aa8ff;
+  --color-accent: #3ddc97;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-ink-950);
+  color: var(--color-ink-100);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-variant-numeric: tabular-nums;
+  overscroll-behavior: none;
+}
+
+/* Thin scrollbars so the dense panels do not lose width to chrome. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-600) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-ink-600);
+  border-radius: 3px;
+}
+
+/* The planted-critical flash: unmissable, then settles. */
+@keyframes critical-flash {
+  0%,
+  100% {
+    background-color: color-mix(in oklab, var(--color-sev-critical) 8%, transparent);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  20% {
+    background-color: color-mix(in oklab, var(--color-sev-critical) 42%, transparent);
+    box-shadow: 0 0 26px 2px color-mix(in oklab, var(--color-sev-critical) 55%, transparent);
+  }
+}
+.flash-critical {
+  animation: critical-flash 1.1s ease-out 4;
+}
+
+@keyframes pulse-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+.pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: pulse-ring 1.6s ease-out infinite;
+}
